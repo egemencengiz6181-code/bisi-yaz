@@ -81,7 +81,7 @@ const pageContent = {
     englishTitle: 'Intensive English',
     englishTime: '09:45 – 12:00',
     englishDesc: 'Speaking, Listening, Reading, Writing, Drama',
-    englishNote: 'Yabancı öğretmenler eşliğinde yürütüLmektedir.',
+    englishNote: 'Yabancı öğretmenler eşliğinde yürütülmektedir.',
     sportsTitle: 'Spor Aktiviteleri',
     sportsTime: '13:00 – 16:00',
     sportsTags: ['Basketbol', 'Cimnastik', 'Yüzme', 'Tenis', 'Futsal'],
@@ -228,7 +228,7 @@ const detailIcons = [Calendar, Clock, Tag]
 
 /* ── Component ────────────────────────────────────────────────────────── */
 export default function CampusPage({ campusId }) {
-  const { t, lang } = useLang()
+  const { t, lang, to } = useLang()
   const [modalOpen, setModalOpen] = useState(false)
   const d = pageContent[lang] ?? pageContent.tr
 
@@ -252,7 +252,7 @@ export default function CampusPage({ campusId }) {
         {campus.image && (
           <img
             src={campus.image}
-            alt={campus.name}
+            alt=""
             className="absolute inset-0 w-full h-full object-cover opacity-20"
           />
         )}
@@ -274,7 +274,7 @@ export default function CampusPage({ campusId }) {
 
         <div className="relative z-10 container mx-auto px-6 md:px-12 pb-16 pt-36 w-full">
           <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 }} className="mb-10">
-            <Link to="/" className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm font-semibold transition-colors group">
+            <Link to={to('/')} className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm font-semibold transition-colors group">
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
               {d.backLink}
             </Link>
@@ -282,8 +282,10 @@ export default function CampusPage({ campusId }) {
           <div className="flex flex-col lg:flex-row lg:items-end lg:gap-16">
             {/* Left: text content */}
             <motion.div className="flex-1" initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-              <p className="text-white/45 text-xs tracking-[0.25em] uppercase font-semibold mb-3">BISI Summer School 2026</p>
-              <h1 className="text-5xl sm:text-6xl md:text-8xl font-black text-white leading-none tracking-tight mb-5 text-left">{campus.name}</h1>
+              <h1 className="mb-5 text-left">
+                <span className="block text-white/45 text-xs tracking-[0.25em] uppercase font-semibold mb-3 font-[family-name:var(--font-body)]">{lang === 'tr' ? 'BISI İngilizce Yaz Okulu 2026' : 'BISI English Summer School 2026'}</span>{' '}
+                <span className="block text-5xl sm:text-6xl md:text-8xl font-black text-white leading-none tracking-tight">{campus.name}</span>
+              </h1>
               <div className="flex items-center gap-2 mb-6">
                 <MapPin className="w-4 h-4 text-white/55 flex-shrink-0" />
                 <span className="text-white/65 font-medium text-sm">{campus.district}</span>
@@ -314,7 +316,7 @@ export default function CampusPage({ campusId }) {
               >
                 <img
                   src={campus.image}
-                  alt={campus.name}
+                  alt={`${campus.name} ${lang === 'tr' ? 'Kampüsü' : 'Campus'}`}
                   className="rounded-3xl object-cover w-full h-72 opacity-65 shadow-2xl shadow-black/40 ring-1 ring-white/15"
                 />
               </motion.div>

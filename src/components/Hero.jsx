@@ -19,7 +19,7 @@ const letterVariants = {
 
 function AnimatedWord({ word, className, baseDelay = 0 }) {
   return (
-    <span className={`inline-flex ${className}`} aria-label={word}>
+    <span className={`inline-flex ${className}`}>
       {word.split('').map((char, i) => (
         <motion.span
           key={i}
@@ -89,28 +89,28 @@ export default function Hero({ onOpenModal }) {
           </motion.div>
 
           {/* ── MAIN SLOGAN ─────────────────────────────────────────── */}
-          <div className="mb-6 overflow-hidden">
-            <div className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-tight tracking-tight">
+          <h1 className="mb-6 overflow-hidden">
+            <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-tight tracking-tight">
               <AnimatedWord word={t.hero.title[0]} className="text-white" baseDelay={0} />
-            </div>
-            <div className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black leading-tight tracking-tight mt-1">
+            </span>{' '}
+            <span className="block text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black leading-tight tracking-tight mt-1">
               <AnimatedWord
                 word={t.hero.title[1]}
                 className="bg-gradient-to-r from-emerald-300 via-teal-200 to-white bg-clip-text text-transparent"
                 baseDelay={8}
               />
-            </div>
-            <motion.div
+            </span>{' '}
+            <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.2, duration: 0.6 }}
-              className="mt-4"
+              className="block mt-4"
             >
               <span className="text-white/40 text-lg sm:text-xl font-semibold tracking-widest uppercase">
                 BISI Summer Camp 2026
               </span>
-            </motion.div>
-          </div>
+            </motion.span>
+          </h1>
 
           {/* Subtitle */}
           <motion.p

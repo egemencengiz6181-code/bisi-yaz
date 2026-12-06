@@ -74,7 +74,7 @@ export default function RegistrationModal({ isOpen, onClose }) {
           style={{ background: 'rgba(26,46,35,0.65)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
           aria-modal="true"
           role="dialog"
-          aria-label="Kayıt Formu"
+          aria-label={r.title}
         >
           {/* ── Panel ── */}
           <motion.div
@@ -102,7 +102,7 @@ export default function RegistrationModal({ isOpen, onClose }) {
             <button
               onClick={onClose}
               className="absolute top-4 right-4 p-2 rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-all"
-              aria-label="Kapat"
+              aria-label={r.success.close}
             >
               <X className="w-5 h-5" />
             </button>

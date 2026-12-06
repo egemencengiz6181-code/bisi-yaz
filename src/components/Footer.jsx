@@ -1,19 +1,12 @@
 import { motion } from 'framer-motion'
-import { Camera, Globe, Play, MessageCircle, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Container } from './UI'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../LangContext'
 
-const socialLinks = [
-  { icon: Camera, href: '#', label: 'Instagram' },
-  { icon: Globe, href: '#', label: 'Facebook' },
-  { icon: Play, href: '#', label: 'YouTube' },
-  { icon: MessageCircle, href: '#', label: 'Twitter' },
-]
-
 export default function Footer({ onOpenModal }) {
-  const { t } = useLang()
+  const { t, to } = useLang()
   const footer = t.footer
   const [email, setEmail] = useState('')
 
@@ -58,26 +51,17 @@ export default function Footer({ onOpenModal }) {
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="mb-5">
               <img
-                src="/logo/e9e0290c-6285-409c-861c-ff95e3e44a32-2.png"
+                src="/logo/logo.webp"
                 alt="The British School Istanbul"
+                width={346}
+                height={144}
+                loading="lazy"
                 className="h-12 w-auto object-contain brightness-0 invert"
               />
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed mb-5">
+            <p className="text-gray-400 text-sm leading-relaxed">
               {footer.brand}
             </p>
-            <div className="flex gap-3">
-              {socialLinks.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  aria-label={s.label}
-                  className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-bisi-yellow/20 hover:text-bisi-yellow transition-colors"
-                >
-                  <s.icon className="w-5 h-5" />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -86,12 +70,12 @@ export default function Footer({ onOpenModal }) {
             <ul className="space-y-2.5">
               {footer.links.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={to(link.href)}
                     className="text-gray-400 hover:text-emerald-400 transition-colors text-sm"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -113,19 +97,10 @@ export default function Footer({ onOpenModal }) {
                       {link.label}
                     </a>
                   </li>
-                ) : link.href.startsWith('#') ? (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-gray-400 hover:text-emerald-400 transition-colors text-sm"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
                 ) : (
                   <li key={link.label}>
                     <Link
-                      to={link.href}
+                      to={to(link.href)}
                       className="text-gray-400 hover:text-emerald-400 transition-colors text-sm"
                     >
                       {link.label}
@@ -148,6 +123,7 @@ export default function Footer({ onOpenModal }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={footer.emailPlaceholder}
+                aria-label={footer.emailPlaceholder}
                 required
                 className="flex-1 min-w-0 px-4 py-2.5 bg-white/10 border border-white/10 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400/50 transition-colors"
               />

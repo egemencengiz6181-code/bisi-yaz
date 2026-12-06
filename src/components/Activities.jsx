@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion'
-import { 
-  Dumbbell, Palette, Languages, Cpu, Music, TreePine, 
-  Camera, Gamepad2, ChefHat, Telescope 
+import {
+  Dumbbell, Palette, Languages, Crown, Music, ChefHat,
+  Sprout, Waves, FlaskConical, BookOpen,
 } from 'lucide-react'
 import { Container, SectionHeader } from './UI'
 import { useLang } from '../LangContext'
 
-const activityIcons = [Dumbbell, Palette, Languages, Cpu, Music, TreePine, Camera, Gamepad2, ChefHat, Telescope]
+const activityIcons = [Dumbbell, Palette, Languages, Crown, Music, ChefHat, Sprout, Waves, FlaskConical, BookOpen]
 const activityColors = [
   'from-red-400 to-orange-400',
   'from-pink-400 to-rose-400',
@@ -19,7 +19,7 @@ const activityColors = [
   'from-orange-400 to-red-400',
   'from-slate-400 to-gray-500',
 ]
-const activityEmojis = ['⚽','🎨','🌍','🤖','🎵','🌿','📸','🎮','👨‍🍳','🔭']
+const activityEmojis = ['⚽','🎨','🌍','♟️','💃','👨‍🍳','🌱','🏊','🧪','📖']
 
 const containerVariants = {
   hidden: {},

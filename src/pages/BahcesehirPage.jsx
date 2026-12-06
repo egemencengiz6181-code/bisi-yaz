@@ -19,7 +19,7 @@ const weekColors = [
   'from-indigo-400 to-[#233256]',
   'from-amber-400 to-orange-500',
 ]
-const weekEmojis = ['👋', '⚽', '🎨', '🔬', '🌿', '🌍', '🎭', '🏆']
+const weekEmojis = ['🗡️', '🌿', '✨', '🎨', '🐾', '🚀', '⏳', '🎉']
 
 const earlyBirdColors = [
   'from-[#2D5A3F] to-[#3D7A56]',
@@ -119,7 +119,7 @@ const content = {
 
   en: {
     backLink: 'Home',
-    heroSub: 'A vibrant living space where students can discover themselves both academically and socially, surrounded by modern facilities and diverse opportunities',
+    heroSub: 'A vibrant living space where students can discover themselves both academically and socially, surrounded by modern facilities and diverse opportunities.',
     heroTags: ['Sports Facilities', 'Swimming Pool', 'STEM Lab'],
     heroDistrict: 'Bahçeşehir, Istanbul',
     heroCta: 'Register Now',
@@ -172,7 +172,7 @@ const content = {
     ),
     tripsTitle: 'Field Trips',
     tripsTime: '13:00 – 16:00',
-    tripsTags: ['Horse Riding', 'Parcour Activities', 'Museum Visits'],
+    tripsTags: ['Horse Riding', 'Parkour Activities', 'Museum Visits'],
 
     scheduleBadge: '📅 Sample Daily Schedule',
     scheduleTitle: 'Daily Lesson Schedule',
@@ -220,7 +220,7 @@ const detailIcons = [Calendar, Clock, Tag]
 
 export default function BahcesehirPage() {
   const [modalOpen, setModalOpen] = useState(false)
-  const { lang } = useLang()
+  const { lang, to } = useLang()
   const d = content[lang] ?? content.tr
 
   return (
@@ -231,8 +231,8 @@ export default function BahcesehirPage() {
       <section className="relative min-h-[72vh] flex items-end bg-[#0D1F16] overflow-hidden">
         {/* Background campus photo at low opacity */}
         <img
-          src="/okullar/bahcesehir/bahcesehir.jpg"
-          alt="Bahçeşehir Kampüsü"
+          src="/okullar/bahcesehir/bahcesehir.webp"
+          alt=""
           className="absolute inset-0 w-full h-full object-cover opacity-20"
         />
         {/* Dark gradient overlay for text readability */}
@@ -253,7 +253,7 @@ export default function BahcesehirPage() {
 
         <div className="relative z-10 container mx-auto px-6 md:px-12 pb-16 pt-36 w-full">
           <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 }} className="mb-10">
-            <Link to="/" className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm font-semibold transition-colors group">
+            <Link to={to('/')} className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm font-semibold transition-colors group">
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
               {d.backLink}
             </Link>
@@ -261,8 +261,10 @@ export default function BahcesehirPage() {
           <div className="flex flex-col lg:flex-row lg:items-end lg:gap-16">
             {/* Left: text content */}
             <motion.div className="flex-1" initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-              <p className="text-white/45 text-xs tracking-[0.25em] uppercase font-semibold mb-3">BISI Summer School 2026</p>
-              <h1 className="text-5xl sm:text-6xl md:text-8xl font-black text-white leading-none tracking-tight mb-5 text-left">Bahçeşehir</h1>
+              <h1 className="mb-5 text-left">
+                <span className="block text-white/45 text-xs tracking-[0.25em] uppercase font-semibold mb-3 font-[family-name:var(--font-body)]">{lang === 'tr' ? 'BISI İngilizce Yaz Okulu 2026' : 'BISI English Summer School 2026'}</span>{' '}
+                <span className="block text-5xl sm:text-6xl md:text-8xl font-black text-white leading-none tracking-tight">Bahçeşehir</span>
+              </h1>
               <div className="flex items-center gap-2 mb-6">
                 <MapPin className="w-4 h-4 text-white/55 flex-shrink-0" />
                 <span className="text-white/65 font-medium text-sm">{d.heroDistrict}</span>
@@ -291,8 +293,8 @@ export default function BahcesehirPage() {
               transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
               <img
-                src="/okullar/bahcesehir/bahcesehir.jpg"
-                alt="Bahçeşehir Kampüsü"
+                src="/okullar/bahcesehir/bahcesehir.webp"
+                alt={lang === 'tr' ? 'Bahçeşehir Kampüsü' : 'Bahçeşehir Campus'}
                 className="rounded-3xl object-cover w-full h-72 opacity-65 shadow-2xl shadow-black/40 ring-1 ring-white/15"
               />
             </motion.div>

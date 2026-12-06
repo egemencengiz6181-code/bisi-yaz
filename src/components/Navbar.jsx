@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ArrowRight, ChevronDown } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Container } from './UI'
 import { useLang } from '../LangContext'
 
@@ -14,13 +14,12 @@ const campusLinks = [
 ]
 
 export default function Navbar({ onOpenModal, isCampusPage = false }) {
-  const { lang, setLang, t } = useLang()
+  const { lang, setLang, t, path, to } = useLang()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)                // mobile menu
   const [desktopDropOpen, setDesktopDropOpen] = useState(false) // desktop hover dropdown
   const [mobileCampusOpen, setMobileCampusOpen] = useState(false) // mobile sub-list
   const dropRef = useRef(null)
-  const location = useLocation()
 
   const mainNavLinks = [
     { label: t.nav.locations,  href: '#lokasyonlar' },
@@ -65,10 +64,12 @@ export default function Navbar({ onOpenModal, isCampusPage = false }) {
         <div className="flex items-center justify-between h-16 md:h-20">
 
           {/* ── Logo ── */}
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to={to('/')} className="flex items-center gap-3 group">
             <img
-              src="/logo/e9e0290c-6285-409c-861c-ff95e3e44a32-2.png"
+              src="/logo/logo.webp"
               alt="The British School Istanbul"
+              width={346}
+              height={144}
               className={`h-10 md:h-12 w-auto object-contain transition-all duration-400 ${
                 scrolled ? '' : 'brightness-0 invert'
               }`}
@@ -81,7 +82,7 @@ export default function Navbar({ onOpenModal, isCampusPage = false }) {
             {/* Anasayfa (campus pages only) */}
             {isCampusPage && (
               <Link
-                to="/"
+                to={to('/')}
                 className={`text-sm font-semibold transition-colors relative group ${linkColor}`}
               >
                 {t.nav.home}
@@ -146,10 +147,10 @@ export default function Navbar({ onOpenModal, isCampusPage = false }) {
                       ) : (
                         <Link
                           key={cl.path}
-                          to={cl.path}
+                          to={to(cl.path)}
                           onClick={() => setDesktopDropOpen(false)}
                           className={`block px-5 py-3 text-sm font-semibold transition-colors ${
-                            location.pathname === cl.path
+                            path === cl.path
                               ? 'bg-[#EEF5F0] text-[#2D5A3F]'
                               : 'text-[#233256] hover:bg-[#EEF5F0] hover:text-[#2D5A3F]'
                           }`}
@@ -193,7 +194,7 @@ export default function Navbar({ onOpenModal, isCampusPage = false }) {
                   : 'bg-white text-[#2D5A3F] hover:bg-white/95'
               }`}
             >
-              HEMEN KAYIT FORMUNU DOLDUR
+              {t.nav.enrolForm}
               <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </motion.button>
           </div>
@@ -222,7 +223,8 @@ export default function Navbar({ onOpenModal, isCampusPage = false }) {
               className={`p-2 rounded-lg transition-colors ${
                 scrolled ? 'hover:bg-[#EEF5F0]' : 'hover:bg-white/10'
               }`}
-              aria-label="Toggle menu"
+              aria-label={t.nav.menu}
+              aria-expanded={open}
             >
               {open
                 ? <X className={`w-6 h-6 ${scrolled ? 'text-[#233256]' : 'text-white'}`} />
@@ -247,7 +249,7 @@ export default function Navbar({ onOpenModal, isCampusPage = false }) {
               {/* Anasayfa (campus pages) */}
               {isCampusPage && (
                 <Link
-                  to="/"
+                  to={to('/')}
                   onClick={() => setOpen(false)}
                   className="block py-2.5 text-[#233256] font-semibold hover:text-[#2D5A3F] transition-colors"
                 >
@@ -307,10 +309,10 @@ export default function Navbar({ onOpenModal, isCampusPage = false }) {
                           ) : (
                             <Link
                               key={cl.path}
-                              to={cl.path}
+                              to={to(cl.path)}
                               onClick={() => { setOpen(false); setMobileCampusOpen(false) }}
                               className={`block py-2 text-sm font-medium transition-colors ${
-                                location.pathname === cl.path
+                                path === cl.path
                                   ? 'text-[#2D5A3F] font-bold'
                                   : 'text-[#4D6359] hover:text-[#2D5A3F]'
                               }`}
@@ -332,7 +334,7 @@ export default function Navbar({ onOpenModal, isCampusPage = false }) {
                 whileTap={{ scale: 0.98 }}
                 className="w-full inline-flex items-center justify-center gap-2 py-3 mt-2 bg-gradient-to-r from-[#2D5A3F] to-[#233256] text-white font-bold rounded-full text-xs cursor-pointer tracking-wide"
               >
-                HEMEN KAYIT FORMUNU DOLDUR
+                {t.nav.enrolForm}
                 <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </motion.button>
             </div>

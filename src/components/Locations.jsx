@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
-import { MapPin, ArrowRight, ExternalLink, Star } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { MapPin, ArrowRight, ExternalLink } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Container, SectionHeader } from './UI'
 import { useLang } from '../LangContext'
 
@@ -17,7 +17,8 @@ const cardVariants = {
 function CampusCard({ campus, labels }) {
   const isExternal = Boolean(campus.externalLink)
   const navigate = useNavigate()
-  const internalPath = `/${campus.id}`
+  const { to } = useLang()
+  const internalPath = to(`/${campus.id}`)
 
   const handleCardClick = () => {
     if (isExternal) {
@@ -39,7 +40,8 @@ function CampusCard({ campus, labels }) {
         {/* Campus photo */}
         <img
           src={campus.image}
-          alt={campus.name}
+          alt={`${campus.name}, ${campus.district} – The British School Istanbul`}
+          loading="lazy"
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {/* Color gradient overlay */}
@@ -87,24 +89,25 @@ function CampusCard({ campus, labels }) {
 
         {/* CTA */}
         {isExternal ? (
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={(e) => { e.stopPropagation(); handleCardClick() }}
-            className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-emerald-600 to-[#2D5A3F] text-white font-bold rounded-2xl text-sm shadow-md hover:shadow-lg transition-shadow"
+          <a
+            href={campus.externalLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-emerald-600 to-[#2D5A3F] text-white font-bold rounded-2xl text-sm shadow-md hover:shadow-lg hover:scale-[1.03] active:scale-[0.97] transition"
           >
             <ExternalLink className="w-4 h-4" />
             {labels.visitSite}
-          </motion.button>
+            <span className="sr-only">: {campus.name}</span>
+          </a>
         ) : (
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={(e) => { e.stopPropagation(); navigate(internalPath) }}
-            className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-[#2D5A3F] to-[#233256] text-white font-bold rounded-2xl text-sm shadow-md hover:shadow-lg transition-shadow"
+          <Link
+            to={internalPath}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-[#2D5A3F] to-[#233256] text-white font-bold rounded-2xl text-sm shadow-md hover:shadow-lg hover:scale-[1.03] active:scale-[0.97] transition"
           >
-            {labels.learnMore} <ArrowRight className="w-4 h-4" />
-          </motion.button>
+            {labels.learnMore} <span className="sr-only">: {campus.name}</span> <ArrowRight className="w-4 h-4" />
+          </Link>
         )}
       </div>
     </motion.div>

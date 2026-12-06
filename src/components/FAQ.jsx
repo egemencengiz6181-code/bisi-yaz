@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { Container, SectionHeader } from './UI'
 import { useLang } from '../LangContext'
@@ -14,6 +14,7 @@ function FAQItem({ faq, isOpen, onToggle }) {
     >
       <button
         onClick={onToggle}
+        aria-expanded={isOpen}
         className="w-full flex items-center justify-between p-5 md:p-6 text-left group"
       >
         <span className="font-semibold text-[#233256] font-[family-name:var(--font-display)] pr-4 group-hover:text-[#2D5A3F] transition-colors">
@@ -27,21 +28,18 @@ function FAQItem({ faq, isOpen, onToggle }) {
           <ChevronDown className="w-5 h-5 text-[#2D5A3F]" />
         </motion.div>
       </button>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden"
-          >
-            <div className="px-5 md:px-6 pb-5 md:pb-6 text-bisi-gray leading-relaxed border-t border-gray-50 pt-4 text-left">
-              {faq.a}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Closed answers stay in the HTML so search engines can read them */}
+      <motion.div
+        initial={false}
+        animate={isOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        inert={!isOpen}
+        className="overflow-hidden"
+      >
+        <div className="px-5 md:px-6 pb-5 md:pb-6 text-bisi-gray leading-relaxed border-t border-gray-50 pt-4 text-left">
+          {faq.a}
+        </div>
+      </motion.div>
     </motion.div>
   )
 }

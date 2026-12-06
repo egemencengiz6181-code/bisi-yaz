@@ -2,24 +2,24 @@ import { motion } from 'framer-motion'
 import { Container, SectionHeader } from './UI'
 import { useLang } from '../LangContext'
 
-/* Local gallery images from public/galeri/ — heic and double-extension files excluded */
+/* 800px WebP copies of the originals in public/galeri/ */
 const images = [
-  { id: 1,  src: '/galeri/2.png' },
-  { id: 2,  src: '/galeri/3.png' },
-  { id: 3,  src: '/galeri/5.png' },
-  { id: 4,  src: '/galeri/7.png' },
-  { id: 5,  src: '/galeri/8.png' },
-  { id: 6,  src: '/galeri/9.png' },
-  { id: 7,  src: '/galeri/11.png' },
-  { id: 8,  src: '/galeri/12.png' },
-  { id: 9,  src: '/galeri/13.png' },
-  { id: 10, src: '/galeri/14.png' },
-  { id: 11, src: '/galeri/28.png' },
-  { id: 12, src: '/galeri/20250901_103835.jpg' },
-  { id: 13, src: '/galeri/20250901_110016.jpg' },
-  { id: 14, src: '/galeri/20251103_113450.jpg' },
-  { id: 15, src: '/galeri/20251104_111341.jpg' },
-  { id: 16, src: '/galeri/20251104_113557.jpg' },
+  { id: 1,  src: '/galeri/opt/2.webp', alt: { en: 'Teachers presenting to parents', tr: 'Velilere sunum yapan öğretmenler' } },
+  { id: 2,  src: '/galeri/opt/3.webp', alt: { en: 'Children counting with paper pizza slices', tr: 'Kâğıt pizza dilimleriyle sayı etkinliği yapan çocuklar' } },
+  { id: 3,  src: '/galeri/opt/5.webp', alt: { en: 'Students watching an English theatre show', tr: 'İngilizce tiyatro gösterisi izleyen öğrenciler' } },
+  { id: 4,  src: '/galeri/opt/7.webp', alt: { en: 'Children colouring together on the floor', tr: 'Yerde birlikte boyama yapan çocuklar' } },
+  { id: 5,  src: '/galeri/opt/8.webp', alt: { en: 'Two children reading picture books', tr: 'Resimli kitap okuyan iki çocuk' } },
+  { id: 6,  src: '/galeri/opt/9.webp', alt: { en: 'Families and staff at a campus reception', tr: 'Kampüs davetinde veliler ve okul ekibi' } },
+  { id: 7,  src: '/galeri/opt/11.webp', alt: { en: 'Child doing a puzzle with building blocks', tr: 'Yapboz ve bloklarla oynayan çocuk' } },
+  { id: 8,  src: '/galeri/opt/12.webp', alt: { en: 'Students looking at model aircraft in a museum', tr: 'Müzede maket uçakları inceleyen öğrenciler' } },
+  { id: 9,  src: '/galeri/opt/13.webp', alt: { en: 'Children choosing books from the library shelf', tr: 'Kütüphane rafından kitap seçen çocuklar' } },
+  { id: 10, src: '/galeri/opt/14.webp', alt: { en: 'Family meeting with a teacher', tr: 'Öğretmenle görüşen aile' } },
+  { id: 11, src: '/galeri/opt/28.webp', alt: { en: 'Student holding a certificate with a teacher', tr: 'Öğretmeniyle sertifikasını gösteren öğrenci' } },
+  { id: 12, src: '/galeri/opt/20250901_103835.webp', alt: { en: 'The British School Istanbul welcome desk', tr: 'The British School Istanbul karşılama masası' } },
+  { id: 13, src: '/galeri/opt/20250901_110016.webp', alt: { en: 'Families collecting welcome packs', tr: 'Karşılama dosyalarını alan aileler' } },
+  { id: 14, src: '/galeri/opt/20251103_113450.webp', alt: { en: 'Students in front of a fire engine', tr: 'İtfaiye aracının önünde öğrenciler' } },
+  { id: 15, src: '/galeri/opt/20251104_111341.webp', alt: { en: 'School trip to the fire station', tr: 'İtfaiye istasyonu gezisi' } },
+  { id: 16, src: '/galeri/opt/20251104_113557.webp', alt: { en: 'Child holding a fire hose with a firefighter', tr: 'İtfaiyeciyle yangın hortumu tutan çocuk' } },
 ]
 
 const containerVariants = {
@@ -33,7 +33,7 @@ const itemVariants = {
 }
 
 export default function Gallery() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const gal = t.gallery
 
   return (
@@ -60,7 +60,7 @@ export default function Gallery() {
             >
               <img
                 src={img.src}
-                alt=""
+                alt={img.alt[lang]}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 loading="lazy"
               />
